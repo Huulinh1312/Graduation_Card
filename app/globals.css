@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy-deep: #0f294a;
+  --navy-royal: #1e3a8a;
+  --sky-light: #e0f2fe;
+  --sky-pastel: #bae6fd;
+  --amber-harbor: #f59e0b;
+  --sunset-orange: #ea580c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-royal: var(--navy-royal);
+  --color-sky-light: var(--sky-light);
+  --color-sky-pastel: var(--sky-pastel);
+  --color-amber-harbor: var(--amber-harbor);
+  --color-sunset-orange: var(--sunset-orange);
+
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-be-vietnam), sans-serif;
+  --font-mono: var(--font-space-grotesk), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Nautical chart subtle background grid */
+.nautical-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 41, 74, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 41, 74, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Soft sky-to-horizon invitation canvas */
+.maritime-sky-bg {
+  background: linear-gradient(
+    180deg,
+    #e0f2fe 0%,
+    #bae6fd 35%,
+    #f0f9ff 72%,
+    #e0f2fe 100%
+  );
+}
+
+/* Perforated boarding pass divider */
+.ticket-perforation {
+  background-image: radial-gradient(circle, #0f294a 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Subtle gentle wave sway animation */
+@keyframes waveFloatSlow {
+  0%,
+  100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(-18px) translateY(4px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes waveFloatFast {
+  0%,
+  100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(20px) translateY(-3px);
+  }
+}
+
+.animate-wave-slow {
+  animation: waveFloatSlow 7s ease-in-out infinite;
+}
+
+.animate-wave-fast {
+  animation: waveFloatFast 5s ease-in-out infinite;
 }
