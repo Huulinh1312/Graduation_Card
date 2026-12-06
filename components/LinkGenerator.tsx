@@ -111,7 +111,7 @@ export default function LinkGenerator({
                     type="text"
                     value={friendName}
                     onChange={(e) => setFriendName(e.target.value)}
-                    placeholder="Ví dụ: Minh Anh"
+                    placeholder="Ví dụ: Nguyễn Văn A"
                     className="w-full rounded-xl border border-[#0F294A]/20 bg-[#F8FAFC] px-4 py-2.5 text-sm font-medium text-[#0F294A] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
                   />
                 </div>
