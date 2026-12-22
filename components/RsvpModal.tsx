@@ -390,7 +390,7 @@ export default function RsvpModal({ defaultGuestName }: RsvpModalProps) {
                     <span>
                       {isSubmitting
                         ? "Đang gửi..."
-                        : "Gửi xác nhận &amp; Lời chúc"}
+                        : "Gửi xác nhận & Lời chúc"}
                     </span>
                   </button>
                 )}
