@@ -39,11 +39,11 @@ const VOYAGE_STOPS = [
     accent: "bg-[#EA580C] text-white",
   },
   {
-    time: "18:00",
-    port: "Trạm 04 • Vịnh Tiệc Chia Vui",
-    title: "Tiệc chia vui",
+    time: "17:30",
+    port: "TRẠM 04 • KHỞI HÀNH MỚI",
+    title: "Chào tạm biệt & Lên đường",
     description:
-      "Nâng ly chúc mừng, hàn huyên chuyện thời sinh viên và tiếp sức cho những chuyến hải trình tiếp theo.",
+      "Gửi lời chào khép lại chặng đường sinh viên, sẵn sàng cho những vùng biển và mục tiêu tiếp theo.",
     icon: PartyPopper,
     accent: "bg-[#0F294A] text-[#F59E0B]",
   },
