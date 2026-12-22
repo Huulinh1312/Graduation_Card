@@ -29,7 +29,7 @@ Thư mục `public/images/` đã được tạo sẵn cùng 2 ảnh mẫu (place
 - **Đồng hồ đếm ngược thời gian thực:** Đếm ngược từng giây tới `15:00:00 — Chủ Nhật, ngày 27/12/2026 (GMT+7)`.
 - **Sơ đồ hải trình (Timeline):** Đường hải trình uốn lượn nối các mốc *Đón khách & Check-in -> Chụp ảnh lưu niệm tại UTH -> Trao bằng & Vinh danh -> Tiệc chia vui*.
 - **Địa điểm & Tiện ích:** Nút mở **Google Maps** đến *Số 02 Võ Oanh, Phường Thạnh Mỹ Tây, TP.HCM*, nút **Lưu vào lịch (.ics / Google Calendar)**, nút **Gọi điện (`tel:0347710780`)** và **Copy SĐT** nhanh.
-- **RSVP & Lời chúc riêng tư:** Cho phép khách mời xác nhận *Sẽ tham gia / Có thể đến trễ* và xem lời chúc của mình trong phiên trang hiện tại; lời chúc không xuất hiện thành danh sách chung và không được gửi lên máy chủ.
+- **RSVP & Nhật ký hải trình công khai:** Khách mời xác nhận *Sẽ tham gia / Có thể đến trễ* và gửi lời chúc; dữ liệu được lưu chung để mọi người xem trên trang thiệp.
 - **Micro-interactions:** Thanh tiến trình cuộn tàu container lướt trên mặt biển, hiệu ứng nghiêng 3D khi di chuột vào thẻ/khung ảnh, và sóng biển nhấp nhô ở chân trang.
 
 ---
@@ -51,5 +51,8 @@ npm run start
 
 ### Deploy lên Vercel
 1. Đưa 2 ảnh thật vào `public/images/avatar.jpg` và `public/images/uth-campus.jpg`.
-2. Push toàn bộ mã nguồn lên GitHub repository của bạn.
-3. Truy cập [vercel.com](https://vercel.com) → **Add New Project** → chọn repository → bấm **Deploy** (Vercel tự nhận diện Next.js App Router, không cần cấu hình thêm).
+2. Tạo một cơ sở dữ liệu Redis trên [Upstash](https://console.upstash.com/redis) và lấy REST URL cùng REST token.
+3. Trong Vercel, mở **Project → Settings → Environment Variables** và thêm `UPSTASH_REDIS_REST_URL` cùng `UPSTASH_REDIS_REST_TOKEN`. Không đặt tiền tố `NEXT_PUBLIC_` cho các giá trị này.
+4. Push toàn bộ mã nguồn lên GitHub repository và deploy (hoặc redeploy) trên Vercel.
+
+Để chạy local, tạo file `.env.local` ở thư mục gốc với hai biến trên. API lời chúc sử dụng Redis để lưu danh sách dùng chung; nếu chưa cấu hình, trang sẽ báo rõ rằng không thể tải hoặc gửi lời chúc.
