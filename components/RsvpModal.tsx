@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useSyncExternalStore } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   MessageSquareHeart,
@@ -23,93 +23,13 @@ export interface GuestWish {
   createdAt: string;
 }
 
-const STORAGE_KEY = "uth_graduation_rsvp_wishes_2026";
-
-const INITIAL_SEED_WISHES: GuestWish[] = [
-  {
-    id: "seed-1",
-    name: "Thủy Thủ KTVTB",
-    status: "attending",
-    message:
-      "Chúc mừng tân cử nhân Kinh tế Vận tải Biển! Chắc chắn có mặt đúng 15:00 tại sảnh UTH để chụp bộ ảnh để đời nhé!",
-    createdAt: "27/12/2026 • Mẫu lời chúc",
-  },
-  {
-    id: "seed-2",
-    name: "Hội Bạn Thân UTH",
-    status: "attending",
-    message:
-      "Thuận buồm xuôi gió trên chặng đường sự nghiệp sắp tới nha cốt ơi! Hẹn gặp tại 02 Võ Oanh.",
-    createdAt: "27/12/2026 • Mẫu lời chúc",
-  },
-];
-
-const listeners = new Set<() => void>();
-let cachedRaw: string | null = null;
-let cachedWishes: GuestWish[] = INITIAL_SEED_WISHES;
-
-function subscribeWishes(listener: () => void) {
-  listeners.add(listener);
-  if (typeof window !== "undefined") {
-    window.addEventListener("storage", listener);
-  }
-  return () => {
-    listeners.delete(listener);
-    if (typeof window !== "undefined") {
-      window.removeEventListener("storage", listener);
-    }
-  };
-}
-
-function getWishesSnapshot(): GuestWish[] {
-  if (typeof window === "undefined") return INITIAL_SEED_WISHES;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === cachedRaw) return cachedWishes;
-    cachedRaw = raw;
-    if (!raw) {
-      cachedWishes = INITIAL_SEED_WISHES;
-      return cachedWishes;
-    }
-    const parsed = JSON.parse(raw) as GuestWish[];
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      cachedWishes = parsed;
-      return cachedWishes;
-    }
-  } catch {
-    // Ignore storage read errors
-  }
-  return INITIAL_SEED_WISHES;
-}
-
-function getServerWishesSnapshot(): GuestWish[] {
-  return INITIAL_SEED_WISHES;
-}
-
-function persistWishes(nextWishes: GuestWish[]) {
-  const serialized = JSON.stringify(nextWishes);
-  cachedRaw = serialized;
-  cachedWishes = nextWishes;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, serialized);
-  } catch {
-    // Ignore storage quota errors
-  }
-  listeners.forEach((l) => l());
-}
-
 interface RsvpModalProps {
   defaultGuestName: string;
 }
 
 export default function RsvpModal({ defaultGuestName }: RsvpModalProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const wishes = useSyncExternalStore(
-    subscribeWishes,
-    getWishesSnapshot,
-    getServerWishesSnapshot
-  );
-
+  const [ownWish, setOwnWish] = useState<GuestWish | null>(null);
   const [customName, setCustomName] = useState<string | null>(null);
   const [status, setStatus] = useState<AttendanceStatus>("attending");
   const [message, setMessage] = useState("");
@@ -141,7 +61,7 @@ export default function RsvpModal({ defaultGuestName }: RsvpModalProps) {
       createdAt: nowLabel,
     };
 
-    persistWishes([newWish, ...wishes]);
+    setOwnWish(newWish);
 
     setMessage("");
     setSubmittedNotice(true);
@@ -191,36 +111,29 @@ export default function RsvpModal({ defaultGuestName }: RsvpModalProps) {
           </div>
         </motion.div>
 
-        {/* Guestbook Wall: Nhật ký hải trình */}
-        <div className="mt-8">
-          <div className="flex items-center justify-between mb-4 px-1">
-            <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#0F294A] flex items-center gap-2">
-              <span>Nhật ký hải trình</span>
-              <span className="rounded-full bg-[#0F294A] px-2.5 py-0.5 font-mono text-xs text-[#F59E0B]">
-                {wishes.length}
-              </span>
-            </h3>
-            <span className="text-xs font-medium text-slate-500">
-              Lời chúc từ đồng đội
-            </span>
-          </div>
+        <p className="mt-4 text-center text-xs text-slate-500">
+          Lời chúc chỉ hiển thị riêng trên trang của bạn, không xuất hiện thành
+          danh sách chung.
+        </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {wishes.map((wish, idx) => (
+        {ownWish && (
+          <div className="mt-8">
+            <h3 className="mb-4 px-1 font-display text-lg font-extrabold text-[#0F294A]">
+              Lời chúc của bạn
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <motion.div
-                key={wish.id}
+                key={ownWish.id}
                 initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: Math.min(idx * 0.05, 0.25) }}
+                animate={{ opacity: 1, y: 0 }}
                 className="rounded-2xl bg-white/90 backdrop-blur border border-[#0F294A]/12 p-5 shadow-sm flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2.5">
                     <p className="font-display text-base font-extrabold text-[#0F294A]">
-                      {wish.name}
+                      {ownWish.name}
                     </p>
-                    {wish.status === "attending" ? (
+                    {ownWish.status === "attending" ? (
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
                         <CheckCircle2 className="w-3 h-3" />
                         Sẽ tham gia
@@ -234,17 +147,17 @@ export default function RsvpModal({ defaultGuestName }: RsvpModalProps) {
                   </div>
 
                   <p className="text-sm text-slate-700 leading-relaxed">
-                    “{wish.message}”
+                    “{ownWish.message}”
                   </p>
                 </div>
 
                 <p className="mt-3 font-mono text-[11px] text-slate-400">
-                  {wish.createdAt}
+                  {ownWish.createdAt}
                 </p>
               </motion.div>
-            ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* RSVP Modal */}
@@ -355,7 +268,7 @@ export default function RsvpModal({ defaultGuestName }: RsvpModalProps) {
 
                 {submittedNotice ? (
                   <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-center text-sm font-bold text-emerald-700">
-                    Đã ghi danh lên tàu &amp; lưu lời chúc thành công!
+                    Đã ghi nhận trên trang này. Lời chúc không hiển thị công khai.
                   </div>
                 ) : (
                   <button

@@ -29,7 +29,7 @@ Thư mục `public/images/` đã được tạo sẵn cùng 2 ảnh mẫu (place
 - **Đồng hồ đếm ngược thời gian thực:** Đếm ngược từng giây tới `15:00:00 — Chủ Nhật, ngày 27/12/2026 (GMT+7)`.
 - **Sơ đồ hải trình (Timeline):** Đường hải trình uốn lượn nối các mốc *Đón khách & Check-in -> Chụp ảnh lưu niệm tại UTH -> Trao bằng & Vinh danh -> Tiệc chia vui*.
 - **Địa điểm & Tiện ích:** Nút mở **Google Maps** đến *Số 02 Võ Oanh, Phường Thạnh Mỹ Tây, TP.HCM*, nút **Lưu vào lịch (.ics / Google Calendar)**, nút **Gọi điện (`tel:0347710780`)** và **Copy SĐT** nhanh.
-- **RSVP & Nhật ký hải trình:** Cho phép khách mời xác nhận *Sẽ tham gia / Có thể đến trễ* và gửi lời chúc (lưu vào `localStorage` để hiển thị ngay trên trang).
+- **RSVP & Lời chúc riêng tư:** Cho phép khách mời xác nhận *Sẽ tham gia / Có thể đến trễ* và xem lời chúc của mình trong phiên trang hiện tại; lời chúc không xuất hiện thành danh sách chung và không được gửi lên máy chủ.
 - **Micro-interactions:** Thanh tiến trình cuộn tàu container lướt trên mặt biển, hiệu ứng nghiêng 3D khi di chuột vào thẻ/khung ảnh, và sóng biển nhấp nhô ở chân trang.
 
 ---
