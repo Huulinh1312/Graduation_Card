@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Anchor, Compass, Ship, Ticket, Sparkles } from "lucide-react";
 import { EVENT_INFO, fireMaritimeConfetti } from "@/lib/invitation";
@@ -147,8 +148,17 @@ export default function BoardingPassIntro({
               <Sparkles className="w-4 h-4 text-[#FEF3C7] animate-pulse" />
             </motion.button>
 
-            <p className="mt-3 font-mono text-[10px] tracking-widest uppercase text-slate-400">
-              UNIVERSITY OF TRANSPORT HCMC • CLASS OF 2026
+            <div className="mt-4 flex justify-center">
+              <Image
+                src="/images/uth-logo.png"
+                alt="Logo Trường Đại học Giao thông Vận tải TP.HCM"
+                width={1000}
+                height={190}
+                className="h-auto w-48 sm:w-56"
+              />
+            </div>
+            <p className="mt-2 font-mono text-[10px] tracking-widest uppercase text-slate-400">
+              CLASS OF 2026
             </p>
           </div>
         </div>

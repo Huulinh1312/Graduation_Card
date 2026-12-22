@@ -70,6 +70,17 @@ export default function HeroSection({
           transition={{ duration: 0.5 }}
           className="text-center max-w-3xl mx-auto"
         >
+          <div className="mb-4 inline-flex rounded-xl bg-white/90 px-4 py-2.5 shadow-sm">
+            <Image
+              src="/images/uth-logo.png"
+              alt="Logo Trường Đại học Giao thông Vận tải TP.HCM"
+              width={1000}
+              height={190}
+              priority
+              className="h-auto w-44 sm:w-52"
+            />
+          </div>
+
           <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/85 backdrop-blur-md border border-[#0F294A]/15 px-4 py-2 shadow-sm mb-5">
             <Anchor className="w-4 h-4 text-[#EA580C]" />
             <span className="text-xs sm:text-sm font-bold text-[#0F294A] tracking-wide">
